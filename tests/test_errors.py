@@ -157,3 +157,43 @@ def test_validation_error_for_set_verbose(tmp_path, value):
 
     with pytest.raises(GlumeValidationError, match="verbose must be a boolean"):
         packer.set_verbose(value)
+
+
+def test_validation_error_for_invalid_config_file(tmp_path):
+    config_file = tmp_path / "config.toml"
+    config_file.write_text("invalid = [", encoding="utf-8")
+
+    with pytest.raises(GlumeValidationError, match="Failed to load config file"):
+        Glume.from_config(config=config_file, target_dir=tmp_path)
+
+
+def test_validation_error_for_invalid_config_boolean(tmp_path):
+    with pytest.raises(GlumeValidationError, match="include_tree must be a boolean"):
+        Glume.from_config(
+            config={"include_tree": "yes"},
+            target_dir=tmp_path,
+        )
+
+
+@pytest.mark.parametrize("target_dir", [123, "", "   ", "__missing__"])
+def test_validation_error_for_invalid_set_target_dir(tmp_path, target_dir):
+    packer = Glume(target_dir=tmp_path)
+
+    with pytest.raises(GlumeValidationError):
+        packer.set_target_dir(target_dir)
+
+
+@pytest.mark.parametrize("pattern", [123, "", "   ", None])
+def test_validation_error_for_set_ignore_patterns_items(tmp_path, pattern):
+    packer = Glume(target_dir=tmp_path)
+
+    with pytest.raises(GlumeValidationError):
+        packer.set_ignore_patterns([pattern])
+
+
+@pytest.mark.parametrize("pattern", [123, "", "   ", None])
+def test_validation_error_for_set_include_patterns_items(tmp_path, pattern):
+    packer = Glume(target_dir=tmp_path)
+
+    with pytest.raises(GlumeValidationError):
+        packer.set_include_patterns([pattern])

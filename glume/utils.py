@@ -12,8 +12,7 @@ from .params import (
     TARGET_DIR_EMPTY_ERROR,
     TARGET_DIR_INVALID_ERROR,
     CUSTOM_TEMPLATE_TYPE_ERROR,
-    IGNORE_PATTERNS_TYPE_ERROR,
-    INCLUDE_PATTERNS_TYPE_ERROR,
+    PATTERNS_TYPE_ERROR,
     BOOLEAN_ARGUMENT_TYPE_ERROR,
     NON_EMPTY_STRING_ARGUMENT_TYPE_ERROR,
     INVALID_CONFIG_TYPE_ERROR,
@@ -104,32 +103,19 @@ def _validate_custom_template(custom_template: Any) -> None:
             raise GlumeValidationError(CUSTOM_TEMPLATE_TYPE_ERROR)
 
 
-def _validate_ignore_patterns(ignore_patterns: Any) -> None:
+def _validate_patterns(patterns: Any, name: str) -> None:
     """
-    Validate the ignore patterns.
+    Validate the patterns.
     
-    :param ignore_patterns: Optional list of glob patterns for files and directories to ignore.
+    :param patterns: Optional list of glob patterns for files and directories.
+    :param name: patterns name
     """
-    if ignore_patterns is not None:
-        if not isinstance(ignore_patterns, list):
-            raise GlumeValidationError(IGNORE_PATTERNS_TYPE_ERROR)
+    if patterns is not None:
+        if not isinstance(patterns, list):
+            raise GlumeValidationError(PATTERNS_TYPE_ERROR.format(name=name))
 
-        for index, pattern in enumerate(ignore_patterns):
-            _validate_non_empty_string(pattern, "ignore_patterns[{index}]".format(index=index))
-
-
-def _validate_include_patterns(include_patterns: Any) -> None:
-    """
-    Validate the include patterns.
-    
-    :param include_patterns: Optional list of glob patterns for files and directories to include.
-    """
-    if include_patterns is not None:
-        if not isinstance(include_patterns, list):
-            raise GlumeValidationError(INCLUDE_PATTERNS_TYPE_ERROR)
-
-        for index, pattern in enumerate(include_patterns):
-            _validate_non_empty_string(pattern, "include_patterns[{index}]".format(index=index))
+        for index, pattern in enumerate(patterns):
+            _validate_non_empty_string(pattern, "{name}[{index}]".format(name=name, index=index))
 
 
 def _validate_use_gitignore(use_gitignore: Any) -> None:

@@ -18,7 +18,8 @@ def read_description() -> str:
         optimized for LLM context windows. It collects readable files from a target directory and combines
         their contents into a single formatted output, optionally including the directory structure tree.
         Glume supports customizable Jinja2 templates, glob-based include and ignore patterns, automatic .gitignore integration,
-        and file processing statistics. It can be used both as a CLI tool and as an importable Python library.
+        TOML-based configuration, automatic report generation, and file processing statistics.
+        It can be used both as a CLI tool and as an importable Python library.
         '''
 
 
